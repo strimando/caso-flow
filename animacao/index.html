@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No X, a Flow é menos de 1% dos meus posts</title>
+<style>
+  @font-face{font-family:"Anton";src:url("fonts/Anton-400.woff2") format("woff2");font-weight:400;font-style:normal}
+  @font-face{font-family:"Plus Jakarta Sans";src:url("fonts/PlusJakartaSans-var.woff2") format("woff2");font-weight:200 800;font-style:normal}
+  html, body { margin: 0; height: 100%; background: #0b0614; overflow: hidden; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  canvas { display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #como { position: absolute; right: 12px; bottom: 12px; background: #160b27; color: #fdf7ff; border: 1px solid #8b3dff;
+          border-radius: 4px; padding: 8px 14px; font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
+  #como:focus-visible, #fechar:focus-visible { outline: 3px solid #ffd23f; outline-offset: 2px; }
+  #caixa { position: absolute; inset: 0; background: rgba(11,6,20,.97); color: #fdf7ff; display: none; overflow: auto; }
+  #caixa.aberta { display: block; }
+  #caixa div { max-width: 68ch; margin: 0 auto; padding: 28px 20px; font-size: 16px; line-height: 1.55; }
+  #caixa h2 { font: 400 28px "Anton", Impact, sans-serif; letter-spacing: .5px; margin: 0 0 12px; }
+  #caixa p { color: #c7b2d9; margin: 0 0 12px; }
+  #fechar { background: #8b3dff; color: #fff; border: 0; border-radius: 4px; padding: 8px 14px; font: 600 14px "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; }
+  @media (max-width: 420px) { #como { font-size: 12px; padding: 6px 10px; right: 8px; bottom: 8px; } #caixa div { font-size: 15px; padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<canvas id="tela" role="img" aria-label="Animação: no X, uma grade de 133 cartões de post, todos roxos menos 1 cinza apagado, que representa a Flow: 278 de 36.948 posts (0,75%) citam a Flow ou pessoas do canal e do caso, de 07/01/2021 a 15/12/2026. No YouTube, uma grade de 40 cartões de vídeo com 1 cinza: 45 de 1.813 envios (2,5%) citam a Flow, o Davy Jones ou o caso, de 03/08/2025 a 15/12/2026. Os critérios de X e YouTube são diferentes e os números não se somam."></canvas>
+<p class="so-leitor">No X, a Flow é menos de 1% dos meus posts: 278 de 36.948 posts (0,75%) citam a Flow ou pessoas do canal e do caso, de 07/01/2021 a 15/12/2026, sem reposts. No YouTube, 2,5% dos cerca de 1.800 envios (vídeos, Shorts e lives) citam a Flow, o Davy Jones ou o caso: 45 de 1.813 envios, de 03/08/2025 a 15/12/2026. Os critérios de X e YouTube são diferentes; os números não se somam.</p>
+<button id="como" type="button" aria-controls="caixa" aria-expanded="false">Como eu contei</button>
+<section id="caixa" role="dialog" aria-modal="true" aria-labelledby="como-titulo"><div>
+  <h2 id="como-titulo">COMO EU CONTEI</h2>
+  <p>Contei posts que citam a Flow Games ou pessoas do canal. A busca por termos achou 278 posts. O Robson revisou um a um: tirou 1 que não falava da Flow e incluiu à mão 1 que a busca não achou. Resultado: 278 de 36.948 posts (0,75%). Sem essa revisão, o número seria 278 também; os detalhes estão nos arquivos de prova.</p>
+  <p>Não contei 34 posts de 2026 que citam apenas o Davy Jones pelo @ (@OMagoDefumado), sem escrever o nome. Se contados, o total sobe para cerca de 0,84% (ainda abaixo de 1%).</p>
+  <p>No X, um post conta quando o texto cita a Flow Games ou pessoas do canal (Davy, Fênix, Cross, GameplayRJ, Senzi), sem reposts, de 07/01/2021 a 15/12/2026, 12h39. No YouTube, conta o envio cujo título cita o caso, de 03/08/2025 a 15/12/2026, somando vídeos, Shorts e lives. Os critérios de X e YouTube são diferentes; os números não se somam.</p>
+  <p>Na animação, cada cartão do X vale cerca de 278 posts (36.948 ÷ 133) e cada cartão do YouTube vale cerca de 45 envios (1.813 ÷ 40). Por isso a Flow ocupa 1 cartão em cada grade.</p>
+  <p>O documentário usou 279 de 36.983: uma contagem feita à mão sobre o arquivo do X até 16/12, 19h36, que não foi fechada. A conta refeita e reproduzível é a deste site: 278 de 36.948 (até 15/12, 12h39, sem reposts). O percentual é o mesmo, 0,75%.</p>
+  <p>Posts que eu apaguei antes de exportar o arquivo não aparecem na contagem.</p>
+  <button id="fechar" type="button">Fechar</button>
+</div></section>
+<script>
+'use strict';
+// Grade: 133 cartões de post (X) e 40 cartões de vídeo (YouTube). Proporção real:
+// 278/36.948 ≈ 1/133 e 45/1.813 ≈ 1/40, então cada grade tem 1 cartão da Flow.
+// Desenho determinístico pelo tempo t (window.irParaTempo) para gravar quadro a quadro.
+const DURACAO = 12.5;
+const COR = { fundo:'#0b0614', texto:'#fdf7ff', texto2:'#c7b2d9', apagado:'#9a8aab',
+  outro:'#8b3dff', tintaOutro:'rgba(11,6,20,.34)', flow:'#2b2633', tintaFlow:'#5f5869' };
+const N_X = 133, N_YT = 40, FLOW_X = 132, FLOW_YT = 39;   // a Flow é o último cartão de cada grade
+const T = { xIni:0.4, xFim:5.6, ytIni:6.0, ytFim:7.8, saida:11.6 };
+
+const params = new URLSearchParams(location.search);
+const modoCaptura = params.has('captura');
+const reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('tela'), g = cv.getContext('2d');
+let W = 1920, H = 1080, vertical = false, esc = 1, L = null;
+
+const ease = u => 1 - Math.pow(1 - Math.min(Math.max(u, 0), 1), 3);
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+
+// quebra o texto em linhas que cabem em maxW
+function linhas(txt, font, maxW) {
+  g.font = font; const out = []; let atual = '';
+  txt.split(' ').forEach(p => { const t = atual ? atual + ' ' + p : p;
+    if (g.measureText(t).width > maxW && atual) { out.push(atual); atual = p; } else atual = t; });
+  if (atual) out.push(atual); return out;
+}
+
+function montarLayout() {
+  const v = vertical;
+  const S = v ? { tit:74, sub:38, esc:31, nota:31, cw:64, ch:46, gap:7, colsX:14, colsYT:14, reservaBaixo:150 }
+              : { tit:54, sub:27, esc:22, nota:22, cw:78, ch:50, gap:9, colsX:20, colsYT:20, reservaBaixo:70 };
+  const fT = `${S.tit}px Anton`, fS = `500 ${S.sub}px "Plus Jakarta Sans"`, fE = `500 ${S.esc}px "Plus Jakarta Sans"`,
+        fN = `400 ${S.nota}px "Plus Jakarta Sans"`;
+  const largX = S.colsX * S.cw + (S.colsX - 1) * S.gap, largYT = S.colsYT * S.cw + (S.colsYT - 1) * S.gap;
+  const larg = Math.max(largX, largYT), x0 = (W - larg) / 2;
+  const blocos = []; let y = 0;
+  const bloco = (cols, n, tit, sub, escala) => {
+    const tl = linhas(tit, fT, larg), sl = linhas(sub, fS, larg);
+    const b = { cols, n, x: x0 + (larg - (cols * S.cw + (cols - 1) * S.gap)) / 2, tit: [], sub: [], esc: null };
+    tl.forEach(s => { y += S.tit * 1.02; b.tit.push([s, y]); });
+    y += S.sub * 0.35;
+    sl.forEach(s => { y += S.sub * 1.3; b.sub.push([s, y]); });
+    y += S.esc * 1.5; b.esc = [escala, y];
+    y += S.esc * 0.9; b.y = y; y += Math.ceil(n / cols) * (S.ch + S.gap) - S.gap;
+    blocos.push(b);
+  };
+  bloco(S.colsX, N_X, 'No X, a Flow é menos de 1% dos meus posts.',
+    '278 de 36.948 posts (0,75%) citam a Flow ou pessoas do canal e do caso, de 07/01/2021 a 15/12/2026.',
+    '1 cartão = cerca de 278 posts de qualquer assunto.');
+  y += v ? 90 : 56;
+  bloco(S.colsYT, N_YT, 'No YouTube, 2,5% dos ~1.800 envios (vídeos, Shorts e lives) citam a Flow, o Davy Jones ou o caso.',
+    '45 de 1.813 envios, de 03/08/2025 a 15/12/2026.',
+    '1 cartão = cerca de 45 envios de qualquer assunto.');
+  const notaL = linhas('Os critérios de X e YouTube são diferentes; os números não se somam.', fN, larg);
+  y += S.nota * 1.4; const nota = notaL.map(s => { y += S.nota * 1.3; return [s, y]; });
+  const dy = Math.max(30, (H - S.reservaBaixo - y) / 2);   // centraliza na vertical
+  return { S, fT, fS, fE, fN, x0, larg, blocos, nota, dy };
+}
+
+function cartaoPost(x, y, w, h, flow) {
+  rr(x, y, w, h, 6); g.fillStyle = flow ? COR.flow : COR.outro; g.fill();
+  g.fillStyle = flow ? COR.tintaFlow : COR.tintaOutro;
+  g.beginPath(); g.arc(x + w * 0.16, y + h * 0.27, h * 0.13, 0, 7); g.fill();
+  rr(x + w * 0.30, y + h * 0.20, w * 0.42, h * 0.12, 2); g.fill();
+  if (flow) { g.font = `700 ${Math.round(h * 0.30)}px "Plus Jakarta Sans"`; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('Flow', x + w * 0.12, y + h * 0.68); return; }
+  rr(x + w * 0.10, y + h * 0.52, w * 0.78, h * 0.10, 2); g.fill();
+  rr(x + w * 0.10, y + h * 0.71, w * 0.52, h * 0.10, 2); g.fill();
+}
+function cartaoVideo(x, y, w, h, flow) {
+  rr(x, y, w, h, 6); g.fillStyle = flow ? COR.flow : COR.outro; g.fill();
+  g.fillStyle = flow ? COR.tintaFlow : COR.tintaOutro;
+  if (flow) { g.font = `700 ${Math.round(h * 0.30)}px "Plus Jakarta Sans"`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('Flow', x + w / 2, y + h * 0.42); }
+  else { const cx = x + w / 2, cy = y + h * 0.40, s = h * 0.17;
+    g.beginPath(); g.moveTo(cx - s * 0.8, cy - s); g.lineTo(cx + s, cy); g.lineTo(cx - s * 0.8, cy + s); g.closePath(); g.fill(); }
+  rr(x + w * 0.12, y + h * 0.76, w * 0.62, h * 0.09, 2); g.fill();
+}
+
+function escrever(s, x, y, font, cor) { g.font = font; g.fillStyle = cor; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); }
+
+function grade(b, desenho, flowIdx, t0, t1, t) {
+  const { cw, ch, gap } = L.S;
+  for (let i = 0; i < b.n; i++) {
+    const u = ease((t - (t0 + (t1 - t0) * i / b.n)) / 0.25);
+    if (u <= 0) continue;
+    const x = b.x + (i % b.cols) * (cw + gap), y = L.dy + b.y + Math.floor(i / b.cols) * (ch + gap), s = 0.6 + 0.4 * u;
+    g.save(); g.globalAlpha *= u; g.translate(x + cw / 2, y + ch / 2); g.scale(s, s);
+    desenho(-cw / 2, -ch / 2, cw, ch, i === flowIdx); g.restore();
+  }
+}
+
+function quadro(t) {
+  g.setTransform(esc, 0, 0, esc, 0, 0);
+  g.globalAlpha = 1; g.fillStyle = COR.fundo; g.fillRect(0, 0, W, H);
+  const fade = t > T.saida ? 1 - ease((t - T.saida) / (DURACAO - T.saida)) : 1;
+  const fadeIn = ease(t / 0.4);
+  const [bx, by] = L.blocos;
+  // textos do X entram primeiro; os do YouTube quando a grade dele começa
+  g.globalAlpha = fade * fadeIn;
+  bx.tit.forEach(([s, y]) => escrever(s, L.x0, L.dy + y, L.fT, COR.texto));
+  bx.sub.forEach(([s, y]) => escrever(s, L.x0, L.dy + y, L.fS, COR.texto2));
+  escrever(bx.esc[0], L.x0, L.dy + bx.esc[1], L.fE, COR.apagado);
+  grade(bx, cartaoPost, FLOW_X, T.xIni, T.xFim, t);
+  g.globalAlpha = fade * ease((t - (T.ytIni - 0.5)) / 0.5);
+  by.tit.forEach(([s, y]) => escrever(s, L.x0, L.dy + y, L.fT, COR.texto));
+  by.sub.forEach(([s, y]) => escrever(s, L.x0, L.dy + y, L.fS, COR.texto2));
+  escrever(by.esc[0], L.x0, L.dy + by.esc[1], L.fE, COR.apagado);
+  g.globalAlpha = fade;
+  grade(by, cartaoVideo, FLOW_YT, T.ytIni, T.ytFim, t);
+  g.globalAlpha = fade * fadeIn;
+  L.nota.forEach(([s, y]) => escrever(s, L.x0, L.dy + y, L.fN, COR.apagado));
+  g.globalAlpha = 1;
+}
+
+// 16:9 quando a janela é mais larga que alta; 9:16 quando é mais alta (como no iframe do site).
+function ajustar() {
+  const f = params.get('formato');
+  const vw = innerWidth, vh = innerHeight;
+  vertical = f ? f === 'v' : vh > vw;
+  W = vertical ? 1080 : 1920; H = vertical ? 1920 : 1080;
+  const dpr = modoCaptura ? 1 : (window.devicePixelRatio || 1);
+  const fit = Math.min(vw / W, vh / H);
+  esc = fit * dpr;
+  cv.width = Math.round(W * esc); cv.height = Math.round(H * esc);
+  cv.style.width = Math.round(W * fit) + 'px'; cv.style.height = Math.round(H * fit) + 'px';
+  L = montarLayout();
+}
+
+window.DURACAO = DURACAO;
+window.irParaTempo = t => quadro(t);
+let inicio = null;
+function laco(n) { if (inicio === null) inicio = n; quadro(((n - inicio) / 1000) % DURACAO); requestAnimationFrame(laco); }
+
+Promise.all([document.fonts.load('74px Anton'), document.fonts.load('500 30px "Plus Jakarta Sans"'), document.fonts.load('700 20px "Plus Jakarta Sans"')])
+  .catch(() => {}).then(() => {
+    ajustar();
+    addEventListener('resize', () => { ajustar(); if (reduz || modoCaptura) quadro(T.saida - 0.5); });
+    window.animacaoPronta = true;
+    if (modoCaptura) { document.getElementById('como').style.display = 'none'; const t = parseFloat(params.get('t')); quadro(isNaN(t) ? 0 : t); return; }
+    if (reduz) { quadro(T.saida - 0.5); return; }   // movimento reduzido: só o quadro cheio, parado
+    requestAnimationFrame(laco);
+  });
+
+const btn = document.getElementById('como'), cx_ = document.getElementById('caixa');
+btn.addEventListener('click', () => { cx_.classList.add('aberta'); btn.setAttribute('aria-expanded', 'true'); document.getElementById('fechar').focus(); });
+document.getElementById('fechar').addEventListener('click', () => { cx_.classList.remove('aberta'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cx_.classList.contains('aberta')) document.getElementById('fechar').click(); });
+</script>
+</body>
+</html>

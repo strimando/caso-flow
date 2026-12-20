@@ -1,0 +1,38 @@
+/* Seção "os outros 99%" (temas do canal). Usa só os tokens de ../css/tokens.css (marca STRIMANDO). Tudo prefixado com .temas */
+.temas-sec{scroll-margin-top:64px;padding:var(--e6) 0;border-bottom:1px solid var(--fundo-3)}
+.temas{color:var(--texto);font-family:var(--sans)}
+.temas-painel{margin-top:var(--e2);border-top:2px solid var(--fundo-3);padding-top:var(--e2)}
+.temas-painel[open]>summary{margin-bottom:var(--e4)}
+.temas-painel>summary:focus-visible{outline:3px solid var(--roxo);outline-offset:4px;border-radius:var(--raio-s)}
+.temas-sobre{font:800 .8125rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rosa);margin:0 0 var(--e3)}
+.temas h2{font:400 clamp(2rem,6vw,3.25rem)/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 var(--e3);color:var(--texto)}
+.temas-lead{font-size:1.0625rem;line-height:1.6;max-width:68ch;margin:0 0 var(--e3);color:var(--texto-2)}
+.temas-lead strong{color:var(--amarelo);font-weight:800}
+.temas-blocos{display:grid;gap:var(--e5)}
+.temas-bloco{margin:0;padding:var(--e4);background:var(--fundo-2);border:1px solid var(--fundo-3);border-radius:var(--raio-m)}
+.temas-bloco figcaption{margin-bottom:var(--e3)}
+.temas-bloco h3{font:400 1.6rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 var(--e2);color:var(--texto)}
+.temas-periodo{font-size:.85rem;line-height:1.5;color:var(--texto-2);margin:0}
+.temas-lista{list-style:none;margin:0;padding:0}
+.temas-lista li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"rotulo valor" "barra barra";column-gap:var(--e3);row-gap:6px;padding:10px 0;border-bottom:1px solid var(--fundo-3);font-size:.92rem;line-height:1.35}
+.temas-lista li:last-child{border-bottom:0}
+.temas-rotulo{grid-area:rotulo;min-width:0;font-weight:600}
+.temas-detalhe{display:block;font-size:.8rem;font-weight:500;color:var(--texto-2);margin-top:2px}
+.temas-valor{grid-area:valor;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.temas-n{color:var(--texto-2)}
+.temas-pct{display:inline-block;min-width:4.2em;font-weight:800}
+.temas-barra{grid-area:barra;display:block;height:10px}
+.temas-barra>span{display:block;height:100%;min-width:3px;background:var(--cinza);border-radius:var(--raio-s)}
+/* a Flow Games fica em cinza apagado (#7d6b92), sem destaque */
+.temas-flow .temas-rotulo,.temas-flow .temas-pct{color:#7d6b92}
+.temas-flow .temas-barra>span{background:#7d6b92}
+/* "sem assunto": só contorno, para não parecer um tema */
+.temas-sem .temas-barra>span{background:transparent;box-shadow:inset 0 0 0 1px var(--texto-2)}
+.temas-sem .temas-rotulo{font-style:italic;font-weight:500}
+.temas-nota{margin-top:var(--e5);max-width:68ch}
+.temas-nota p{font-size:.82rem;line-height:1.6;color:var(--texto-2);margin:0 0 var(--e2)}
+@media (min-width:900px){
+  .temas-blocos{grid-template-columns:1fr 1fr;gap:var(--e4)}
+  .temas-bloco{padding:var(--e5)}
+  .temas-barra{height:12px}
+}

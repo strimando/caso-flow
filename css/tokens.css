@@ -1,0 +1,21 @@
+/* Tokens do site do caso Flow · marca STRIMANDO (cores e fontes do strimando.com.br). A animação do 1% usa os mesmos.
+   Fontes locais em ../fonts/ (OFL). Para trocar a cara do site, mexa só aqui. */
+@font-face{font-family:"Anton";src:url("../fonts/Anton-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("../fonts/PlusJakartaSans-var.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+:root{
+  --fundo:#0b0614;      /* fundo escuro da marca */
+  --fundo-2:#160b27;    /* cartões e faixas */
+  --fundo-3:#21123a;    /* bordas e realces */
+  --texto:#fdf7ff;      /* texto principal (contraste 18:1) */
+  --texto-2:#c7b2d9;    /* texto secundário (10:1) */
+  --amarelo:#ffd23f;    /* destaque principal = dourado dos posts sobre a Flow na animação */
+  --roxo:#8b3dff;       /* cor da marca (faixas, foco) */
+  --rosa:#ff3ea5;       /* cor da marca (pouco uso) */
+  --verde:#22c58b;      /* devolvido ao ar */
+  --vermelho:#ff4d6a;   /* ainda retido */
+  --cinza:#9a8aab;      /* cancelado / apagado */
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --e1:4px;--e2:8px;--e3:16px;--e4:24px;--e5:40px;--e6:72px;
+  --raio-s:4px;--raio-m:10px;
+}
